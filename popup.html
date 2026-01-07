@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brave-Eye</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header: Lead Capture Section -->
+    <header class="header">
+      <h1 class="title">Brave-Eye</h1>
+      <div class="lead-capture">
+        <input 
+          type="email" 
+          id="emailInput" 
+          class="email-input" 
+          placeholder="Enter your email address"
+        >
+        <button id="getAuditBtn" class="audit-button">Get Full Audit</button>
+      </div>
+    </header>
+
+    <!-- Body: Screenshot Display -->
+    <main class="body">
+      <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+        <div class="spinner"></div>
+        <p class="loading-text">Fetching Brave-rendered screenshot...</p>
+      </div>
+      <div id="imageContainer" class="image-container">
+        <div class="image-placeholder">
+          <svg width="400" height="300" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="300" fill="#f0f0f0"/>
+            <path d="M150 120L180 150L150 180M250 120L220 150L250 180" stroke="#999" stroke-width="2" stroke-linecap="round"/>
+            <text x="200" y="200" text-anchor="middle" fill="#999" font-family="Arial" font-size="14">Brave-rendered screenshot will appear here</text>
+          </svg>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer: Interaction Status Checklist -->
+    <footer class="footer">
+      <h2 class="footer-title">Interaction Status</h2>
+      <div id="interactionChecklist" class="checklist">
+        <div class="checklist-item">
+          <span class="checklist-label">Checking interactions...</span>
+          <span class="checklist-status" id="statusPlaceholder">-</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
+
